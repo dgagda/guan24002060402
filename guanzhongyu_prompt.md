@@ -25,3 +25,10 @@
 提示词全文：
 
 > 创建运行项目的bat文件，在根目录下，运行后跳转到前端首页。
+
+## 2026-11-30 | GLM-5.3-Flash
+
+提示词全文：
+
+> @C:\Users\ASUS\Desktop\supabasee提示词 .docx
+> （内容：在项目根目录创建 AGENTS.md 并写入规则：前端 frontend/ 原生 HTML/CSS/JS，建 css/、js/、fonts/、images/ 子目录；后台和数据库使用 Supabase，CDN 下载到本地，每个表里有 20 条有意义的模拟数据，所有修改的文件都在 frontend 目录，使用 supabase mcp；CSS 类名、JS 变量/函数名、数据库表名一律 guan_ 开头；每个文件头部注释块：姓名 | 学号 | 时间 | 大模型；记录文件 guanzhongyu_prompt.md、guan_database.md 一律追加写入；前端把服务器返回的数据和错误输出到 console；新建 HTML 页面后在 index.html 追加链接，detail 页面除外）
