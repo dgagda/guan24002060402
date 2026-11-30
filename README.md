@@ -5,19 +5,18 @@
 
 ## 项目简介
 
-Web 前端课程项目，前后端分离结构：
+Web 全栈课程项目，前后端分离结构（规则见 `AGENTS.md`）：
 
-- `frontend/`：纯静态 HTML/CSS/JS 页面，`index.html` 为项目首页与导航入口（含 canvas 背景动画）。
-- `backend/`：Node.js + Express 服务，托管前端静态文件并提供示例 API。
+- `frontend/`：原生 HTML/CSS/JS 页面（无第三方库/CDN），`index.html` 为项目首页与导航入口（含 canvas 背景动画）。
+- `backend/`：Node.js + Express，RESTful + MVC，接口统一 `/api/` 前缀，端口 **402**，`express.static` 托管 `frontend/`，支持跨域；数据库 MySQL，凭据在 `backend/.env`。
 
 ## 快速开始
 
 ```bash
-# 启动后端（会同时托管前端页面）
 cd backend
 npm install
 npm start
-# 浏览器访问 http://localhost:3000
+# 浏览器访问 http://localhost:402
 ```
 
 也可以直接用浏览器打开 `frontend/index.html`。
@@ -26,6 +25,8 @@ npm start
 
 - `frontend/index.html` — 项目首页 / 导航
 
-## 项目类别
+## 记录文件
 
-- 自选
+- `guanzhongyu_prompt.md` — 开发指令记录
+- `backend/guan_interface.md` — 接口记录
+- `backend/guan_database.md` — 数据库操作记录

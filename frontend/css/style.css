@@ -1,3 +1,8 @@
+/*
+ * 姓名：管忠煜 | 学号：24002060402 | 时间：2026-11-30 | 大模型：GLM-5.3-Flash
+ * 首页样式：所有类名以 guan_ 开头
+ */
+
 * {
   margin: 0;
   padding: 0;
@@ -5,12 +10,12 @@
 }
 
 :root {
-  --primary: #6c8cff;
-  --primary-strong: #4a6cf7;
-  --text: #eef2ff;
-  --muted: rgba(238, 242, 255, 0.65);
-  --card-bg: rgba(17, 24, 48, 0.55);
-  --border: rgba(255, 255, 255, 0.14);
+  --guan-primary: #6c8cff;
+  --guan-primary-strong: #4a6cf7;
+  --guan-text: #eef2ff;
+  --guan-muted: rgba(238, 242, 255, 0.65);
+  --guan-card-bg: rgba(17, 24, 48, 0.55);
+  --guan-border: rgba(255, 255, 255, 0.14);
 }
 
 html,
@@ -21,12 +26,12 @@ body {
 body {
   font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
   background: linear-gradient(135deg, #0f1530 0%, #1b1f3a 50%, #10162e 100%);
-  color: var(--text);
+  color: var(--guan-text);
   overflow-x: hidden;
 }
 
 /* canvas 背景铺满全屏 */
-#bg-canvas {
+#guan_bg-canvas {
   position: fixed;
   inset: 0;
   width: 100%;
@@ -34,7 +39,7 @@ body {
   z-index: 0;
 }
 
-.container {
+.guan-container {
   position: relative;
   z-index: 1;
   max-width: 760px;
@@ -46,23 +51,23 @@ body {
   min-height: 100vh;
 }
 
-.hero {
+.guan-hero {
   text-align: center;
 }
 
-.badge {
+.guan-badge {
   display: inline-block;
   padding: 6px 16px;
   border-radius: 999px;
-  border: 1px solid var(--border);
-  background: var(--card-bg);
-  color: var(--muted);
+  border: 1px solid var(--guan-border);
+  background: var(--guan-card-bg);
+  color: var(--guan-muted);
   font-size: 14px;
   letter-spacing: 2px;
   margin-bottom: 18px;
 }
 
-.hero h1 {
+.guan-hero h1 {
   font-size: 52px;
   letter-spacing: 8px;
   background: linear-gradient(90deg, #9db4ff, #e0e7ff, #9db4ff);
@@ -72,65 +77,65 @@ body {
   margin-bottom: 14px;
 }
 
-.student-id,
-.project-name {
+.guan-student-id,
+.guan-project-name {
   font-size: 18px;
-  color: var(--muted);
+  color: var(--guan-muted);
   margin-top: 6px;
 }
 
-.category {
+.guan-category {
   margin-top: 14px;
   font-size: 16px;
-  color: var(--muted);
+  color: var(--guan-muted);
 }
 
-.tag {
+.guan-tag {
   display: inline-block;
   padding: 4px 14px;
   margin: 0 4px;
   border-radius: 999px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--guan-border);
   font-size: 14px;
-  color: var(--muted);
+  color: var(--guan-muted);
 }
 
-.tag.active {
-  background: linear-gradient(90deg, var(--primary-strong), var(--primary));
+.guan-tag-active {
+  background: linear-gradient(90deg, var(--guan-primary-strong), var(--guan-primary));
   color: #fff;
   border-color: transparent;
 }
 
-.nav-card {
-  background: var(--card-bg);
-  border: 1px solid var(--border);
+.guan-nav-card {
+  background: var(--guan-card-bg);
+  border: 1px solid var(--guan-border);
   border-radius: 16px;
   padding: 28px 28px 20px;
   backdrop-filter: blur(10px);
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
 }
 
-.nav-card h2 {
+.guan-nav-card h2 {
   font-size: 22px;
   margin-bottom: 6px;
   letter-spacing: 2px;
 }
 
-.hint {
-  color: var(--muted);
+.guan-hint {
+  color: var(--guan-muted);
   font-size: 14px;
   margin-bottom: 18px;
 }
 
-.page-list {
+.guan-page-list {
   list-style: none;
 }
 
-.page-list li + li {
+.guan-page-list li + li {
   margin-top: 12px;
 }
 
-.page-list a {
+.guan-page-list a {
   display: flex;
   align-items: center;
   gap: 14px;
@@ -138,46 +143,46 @@ body {
   border-radius: 12px;
   border: 1px solid transparent;
   background: rgba(255, 255, 255, 0.04);
-  color: var(--text);
+  color: var(--guan-text);
   text-decoration: none;
   transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
 }
 
-.page-list a:hover {
+.guan-page-list a:hover {
   transform: translateX(6px);
   background: rgba(255, 255, 255, 0.09);
-  border-color: var(--primary);
+  border-color: var(--guan-primary);
 }
 
-.page-list .icon {
+.guan-page-list .guan-icon {
   font-size: 22px;
 }
 
-.page-list .text {
+.guan-page-list .guan-text {
   flex: 1;
   display: flex;
   flex-direction: column;
   gap: 2px;
 }
 
-.page-list .text small {
-  color: var(--muted);
+.guan-page-list .guan-text small {
+  color: var(--guan-muted);
 }
 
-.page-list .arrow {
-  color: var(--primary);
+.guan-page-list .guan-arrow {
+  color: var(--guan-primary);
   font-size: 18px;
 }
 
-.footer {
+.guan-footer {
   text-align: center;
-  color: var(--muted);
+  color: var(--guan-muted);
   font-size: 13px;
   padding-bottom: 10px;
 }
 
 @media (max-width: 600px) {
-  .hero h1 {
+  .guan-hero h1 {
     font-size: 38px;
     letter-spacing: 4px;
   }

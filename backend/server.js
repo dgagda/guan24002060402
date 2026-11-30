@@ -1,21 +1,25 @@
-const express = require('express');
+/*
+ * 姓名：管忠煜 | 学号：24002060402 | 时间：2026-11-30 | 大模型：GLM-5.3-Flash
+ * 后端入口：Express + CORS + express.static 托管 frontend/，端口固定 402
+ */
+require('dotenv').config();
 const path = require('path');
+const express = require('express');
+const cors = require('cors');
+const guan_routes = require('./routes/guan_routes');
 
-const app = express();
-const PORT = process.env.PORT || 3000;
+const guan_app = express();
+const guan_port = process.env.PORT || 402;
+
+// 支持所有跨域访问
+guan_app.use(cors());
+
+// RESTful 接口统一挂载在 /api/ 前缀下
+guan_app.use('/api', guan_routes);
 
 // 托管前端静态页面
-app.use(express.static(path.join(__dirname, '..', 'frontend')));
+guan_app.use(express.static(path.join(__dirname, '..', 'frontend')));
 
-// 示例 API
-app.get('/api/hello', (req, res) => {
-  res.json({
-    studentId: '24002060402',
-    name: '管忠煜',
-    message: 'Hello from backend!'
-  });
-});
-
-app.listen(PORT, () => {
-  console.log(`Server running at http://localhost:${PORT}`);
+guan_app.listen(guan_port, () => {
+  console.log(`Server running at http://localhost:${guan_port}`);
 });
