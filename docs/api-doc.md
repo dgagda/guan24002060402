@@ -28,6 +28,7 @@
 | 9 | /api/cart/:id | PUT | 修改购物车数量 |
 | 10 | /api/cart/:id | DELETE | 删除购物车条目 |
 | 11 | /api/admin/stats | GET | 管理端统计概览 |
+| 12 | /api/user/profile | GET | 查询用户最新昵称（我的页同步） |
 
 ## 三、详细定义与实测结果
 
@@ -104,6 +105,12 @@
 ```
 
 - 实测：与数据库实际数据一致
+
+### 3.11 GET /api/user/profile?userId=1
+
+- 响应：`{ "code": 0, "msg": "ok", "data": { "userId": 1, "userName": "管忠煜" } }`
+- 用途：「我的」页加载时同步数据库中的最新昵称，避免 localStorage 缓存旧名字
+- 实测：userId=1 返回昵称「管忠煜」
 
 ## 四、测试记录
 

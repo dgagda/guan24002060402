@@ -41,3 +41,11 @@
 | /api/admin/stats | GET | 无 | { guan_productCount, guan_userCount, guan_cartCount, guan_cartQuantity, guan_categoryCount } |
 
 控制器：guan_adminController.js。实测返回：商品 20 / 用户 20 / 购物车条目 20 / 商品件数 32 / 分类 5。
+
+## 2026-12-07（用户信息同步接口）
+
+| 接口 | 方法 | 参数 | 响应 data |
+|---|---|---|---|
+| /api/user/profile | GET | query: userId | { userId, userName }（userName 优先取昵称） |
+
+实测：userId=1 返回 userName=管忠煜；「我的」页加载时调用该接口并更新 localStorage 与页头显示。

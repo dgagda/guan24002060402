@@ -23,6 +23,7 @@ guan_router.get('/products/:id', guan_productController.guan_getProduct);
 // 用户（注册/登录）
 guan_router.post('/register', guan_userController.guan_register);
 guan_router.post('/login', guan_userController.guan_login);
+guan_router.get('/user/profile', guan_userController.guan_getProfile);
 
 // 购物车（查/增/改数量/删）
 guan_router.get('/cart', guan_cartController.guan_listCart);

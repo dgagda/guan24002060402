@@ -78,4 +78,30 @@ async function guan_login(req, res) {
   }
 }
 
-module.exports = { guan_register, guan_login };
+// GET /api/user/profile?userId=1  查询用户最新昵称（用于「我的」页同步显示名）
+async function guan_getProfile(req, res) {
+  const guan_userId = parseInt(req.query.userId, 10);
+  if (!Number.isInteger(guan_userId) || guan_userId <= 0) {
+    return res.json({ code: 1, msg: '用户ID无效', data: null });
+  }
+  try {
+    const [guan_rows] = await guan_pool.query(
+      'SELECT guan_id, guan_username, guan_nickname FROM guan_users WHERE guan_id = ?',
+      [guan_userId]
+    );
+    if (guan_rows.length === 0) {
+      return res.json({ code: 1, msg: '用户不存在', data: null });
+    }
+    const guan_data = {
+      userId: guan_rows[0].guan_id,
+      userName: guan_rows[0].guan_nickname || guan_rows[0].guan_username
+    };
+    console.log('[user] 查询用户信息：', guan_data);
+    return res.json({ code: 0, msg: 'ok', data: guan_data });
+  } catch (guan_err) {
+    console.error('[user] 查询用户信息失败：', guan_err.message);
+    return res.json({ code: 2, msg: '查询失败，请稍后重试', data: null });
+  }
+}
+
+module.exports = { guan_register, guan_login, guan_getProfile };
