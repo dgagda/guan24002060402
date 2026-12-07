@@ -1,0 +1,445 @@
+《淘宝移动端模仿与 AI 导购推荐系统》项目说明
+一、项目基本信息
+项目	内容
+项目名称	淘宝移动端模仿与 AI 导购推荐系统
+课程名称	高级网页设计I
+项目类型	三级项目（网站设计与实现）
+选题来源	课程给定题目：淘宝网页的模仿与制作
+所选端	移动端
+后端路径	路径A：Node.js + Express + SQLite（备选路径B：Supabase）
+开发方式	一人一题，独立完成
+作者	管忠煜
+学号	24002060402
+姓名全拼	guanzhongyu
+项目命名前缀	guan_
+技术栈	HTML5、CSS3、原生JavaScript（ES6+）、Node.js、Express、SQLite、ECharts、本地iconfont
+禁止项	不使用Vue、React、jQuery、Bootstrap、UI组件库、CSS框架及任何CDN资源
+本项目以淘宝移动端购物流程为模仿对象，完成首页、列表、详情、搜索、登录注册、个人中心等前台页面，并配套后台管理、真实接口、数据库、登录鉴权、仪表盘图表、AI导购功能与轻量级推荐/搜索算法。项目定位为课程综合实践项目，仅用于学习与答辩展示，不使用淘宝商标、官方图片或线上接口，所有图片、图标、字体均本地化。
+
+二、项目背景与选题说明
+淘宝移动端具有典型的电商信息架构：首页推荐、分类/列表、商品详情、搜索、购物车、登录注册、个人中心等。本项目选择移动端进行模仿与实现，重点还原其“浏览—搜索—详情决策—收藏/加购”的核心链路，并在详情页与搜索场景中加入AI导购和轻量算法能力，使项目不仅是静态页面模仿，而是具备数据驱动、接口联动、智能辅助决策的完整移动端网站。
+
+项目遵循“前后端分离”思想：前端负责页面结构、样式与交互，后端提供统一JSON接口；主数据由数据库和接口驱动；详情页通过URL传参按id加载；登录状态通过token保持；后台管理接口统一鉴权。
+
+三、项目目标与范围
+3.1 总体目标
+完成不少于8个移动端前台页面，页面结构完整、风格统一，符合移动端视觉与操作习惯。
+
+完成不少于5个前端接口，包含列表、详情、搜索、登录、注册等，响应格式统一。
+
+实现登录注册、token保持、后台鉴权拦截。
+
+实现不少于3个实体的后台CRUD、搜索、分页，并提供数据真实驱动的仪表盘图表。
+
+实际调用大模型能力，完成移动端“AI导购助手”功能，密钥不暴露在前端。
+
+使用原生JavaScript实现基于物品的协同过滤推荐算法和倒排索引搜索算法，提升推荐与搜索体验。
+
+完成Git版本管理、项目发布、提示词记录、接口文档、数据库文档、演示视频与项目报告。
+
+3.2 项目范围
+前台：移动端页面，不要求PC响应式。
+
+后台：管理端页面单独计算，不计入前台8页。
+
+数据：商品、分类、用户为核心实体；交互行为数据用于推荐算法。
+
+AI：聚焦详情页AI导购，可选扩展搜索意图识别。
+
+算法：Item-Based协同过滤 + 倒排索引搜索 + 防抖分页。
+
+发布：GitHub/Gitee公开仓库或网络平台发布，二选一。
+
+四、技术选型与总体架构
+4.1 技术选型
+层次	技术
+结构	HTML5语义化标签
+样式	CSS3、Flex/Grid、过渡与动画、移动端相对单位
+交互	原生JavaScript ES6+、DOM事件、fetch、localStorage
+后端	Node.js + Express
+数据库	SQLite（建表SQL可导出，便于文档重建）
+图表	ECharts本地文件
+图标	本地iconfont字体文件
+AI	阿里云百炼/DashScope Qwen模型，经后端代理调用
+接口测试	Apifox/Postman
+版本管理	Git，Conventional Commits提交规范
+4.2 总体架构
+text
+移动端前台页面（HTML/CSS/JS）
+        │ fetch JSON
+        ▼
+Express 后端 API
+        │
+        ├── SQLite 数据库：guan_product、guan_category、guan_user、guan_interaction
+        ├── 登录鉴权：token校验、401统一拦截
+        ├── AI代理：/api/ai/guide，后端读取商品数据并调用Qwen
+        └── 统计接口：仪表盘图表数据
+前端不直接持有大模型API Key。AI请求统一发送至后端，由后端从环境变量读取密钥、按商品id查询数据库并组装Prompt，再调用大模型返回结果。这样既满足“密钥不暴露在前端”的要求，也避免前端伪造商品上下文。
+
+五、前台页面规划
+前台页面不少于8页，本项目规划9页，其中购物车页作为淘宝移动端典型页面增强相似度。
+
+序号	页面文件	页面名称	层级	是否必选	主要功能
+1	index.html	首页	一级	必选	顶部搜索、轮播图、分类入口、推荐商品列表、页脚
+2	list.html	栏目/列表页	二级	必选	分类筛选、商品卡片、分页、排序
+3	detail.html	商品详情页	三级	必选	URL传参id、商品图、价格、参数、推荐列表、AI导购入口、收藏/加购
+4	login.html	登录页	—	必选	表单校验、登录接口、token保存
+5	register.html	注册页	—	必选	表单校验、用户名唯一性校验、注册接口
+6	profile.html	个人中心	—	必选	用户信息、身高体重、收藏、设置、退出登录
+7	search.html	搜索结果页	—	自选	关键词搜索、倒排索引过滤、防抖、分页
+8	about.html	关于/帮助页	—	自选	项目说明、使用帮助、静态内容
+9	cart.html	购物车页	—	自选	本地存储购物车、数量修改、合计
+后台管理页面单独规划，不计入前台8页：
+
+admin/login.html：后台登录
+
+admin/dashboard.html：仪表盘
+
+admin/products.html：商品管理
+
+admin/categories.html：分类管理
+
+admin/users.html：用户管理
+
+每个前台页面均包含页头、主体、页脚，head中设置移动端viewport；所有页面引用同一个外部样式文件css/guanzhongyu.css；每个文件头部注释包含姓名、学号、时间，例如：
+
+html
+<!-- 管忠煜 24002060402 2026-12-03 -->
+六、后台实体设计
+后台管理不少于3个实体，本项目以商品、分类、用户为核心实体，交互日志作为推荐算法数据来源。
+
+6.1 商品实体 guan_product
+字段	说明
+id	主键
+title	商品标题
+price	价格
+original_price	原价
+category_id	分类外键
+cover	封面图
+images	图片列表
+description	详情描述
+params	参数JSON
+tags	标签，用于搜索与推荐
+stock	库存
+created_at	创建时间
+6.2 分类实体 guan_category
+字段	说明
+id	主键
+name	分类名称
+parent_id	父分类
+sort	排序
+created_at	创建时间
+6.3 用户实体 guan_user
+字段	说明
+id	主键
+username	用户名，唯一
+password_hash	密码哈希
+phone	手机号
+email	邮箱
+avatar	头像
+height	身高，用于AI尺码建议
+weight	体重，用于AI尺码建议
+role	角色：user/admin
+created_at	创建时间
+6.4 交互日志 guan_interaction
+字段	说明
+id	主键
+user_id	用户id或本地模拟用户id
+product_id	商品id
+action	view/collect/cart/order
+score	浏览1、收藏3、加购5
+created_at	时间
+后台每个实体均实现列表、搜索、分页、新增、编辑、删除；管理接口统一校验token，未登录返回401；后台页面加载时校验登录态，未登录跳转登录页。
+
+七、接口设计清单
+所有接口统一响应格式：
+
+json
+{
+  "code": 0,
+  "message": "ok",
+  "data": {}
+}
+未登录：
+
+json
+{
+  "code": 401,
+  "message": "未登录",
+  "data": null
+}
+核心接口清单如下，详细请求参数与响应示例见《接口文档》docs/api-doc.md。
+
+接口	方法	路径	说明
+商品列表	GET	/api/products/list?page=1&size=10&categoryId=	分页列表，返回total与list
+商品详情	GET	/api/products/detail?id=3	按id返回完整商品
+商品搜索	GET	/api/products/search?kw=xxx&page=1	关键词过滤并分页
+登录	POST	/api/user/login	返回token与用户信息
+注册	POST	/api/user/register	校验用户名唯一性
+个人信息	GET	/api/user/profile	需token
+修改个人信息	PUT	/api/user/profile	需token，含身高体重
+AI导购	POST	/api/ai/guide	需登录；后端读取商品数据调用Qwen
+后台新增商品	POST	/api/admin/products	需管理员token
+后台修改商品	PUT	/api/admin/products/:id	需管理员token
+后台删除商品	DELETE	/api/admin/products/:id	需管理员token
+后台统计	GET	/api/admin/stat/overview	仪表盘图表数据
+AI导购接口设计为专用接口，请求体示例：
+
+json
+{
+  "productId": 3,
+  "question": "根据我的身高体重推荐尺码"
+}
+后端根据productId查询商品、尺码表、推荐列表，并根据当前登录用户读取身高体重，组装Prompt调用大模型。前端不直接传完整商品上下文，避免数据伪造与提示注入。
+
+八、LLM应用功能说明：移动端AI导购助手
+8.1 功能定位
+在商品详情页底部增加“AI导购”悬浮入口，点击展开半屏对话面板。预置快捷问题：
+
+帮我对比当前商品和相似推荐；
+
+根据我的身高体重推荐尺码；
+
+这件商品适合什么场景/人群。
+
+AI回答仅基于当前商品数据、推荐列表、尺码表和用户身高体重，不编造未提供的信息，回答控制在150字以内，适合移动端阅读。
+
+8.2 调用目的
+解决移动端详情页用户“参数看不懂、尺码不确定、竞品难比较”的决策问题，使LLM能力与淘宝购物链路真实结合，而不是孤立聊天框。
+
+8.3 实现方式
+前端detail.html收集productId和用户问题，fetch请求/api/ai/guide。
+
+后端校验token，按productId查询商品、分类、尺码表、相似推荐，按当前用户id读取身高体重。
+
+后端从环境变量读取DashScope API Key，调用Qwen模型。
+
+后端以JSON或SSE流式返回，前端逐字渲染。
+
+报告与提示词记录中保存请求、响应、Prompt截图。
+
+System Prompt要点：
+
+你是淘宝移动端AI导购助手。只能基于提供的商品数据回答，不得编造。涉及尺码时结合用户身高体重和尺码表给出明确建议并解释依据。回答不超过150字。
+
+8.4 可选扩展
+在搜索页增加“搜索意图识别”：用户输入自然语言，后端调用轻量LLM将query转换为分类、标签、价格区间等结构化条件，再调用搜索接口。该功能作为扩展项，不影响主功能完成。
+
+九、算法设计说明
+9.1 主算法：基于物品的协同过滤推荐
+在详情页“相关推荐”区域，不使用随机同分类推荐，而实现Item-Based协同过滤：
+
+使用data/interactions.json初始化20—30个模拟用户对30—50个商品的评分。
+
+评分规则：浏览1分、收藏3分、加购5分。
+
+使用localStorage记录当前设备用户的新行为，增量更新评分矩阵。
+
+计算商品之间的余弦相似度。
+
+取相似度Top-N商品作为相关推荐，渲染到详情页。
+
+核心函数：
+
+guan_cosineSimilarity(vecI, vecJ)
+
+guan_buildItemMatrix()
+
+guan_recommendByItemCF(productId, topN)
+
+选择Item-CF的原因：电商场景中物品数量相对稳定，物品相似度矩阵可缓存；相比User-CF，更适合“看了又看/相似推荐”的展示逻辑。
+
+9.2 辅助算法：倒排索引搜索与防抖分页
+在搜索页/列表页实现前端倒排索引：
+
+页面初始化时从商品标题、标签提取关键词，建立关键词 → 商品id集合映射。
+
+用户输入时先防抖300ms，再查倒排表取交集/并集。
+
+按命中关键词数量排序，分页渲染。
+
+限制最大展示页数，避免移动端一次渲染过多DOM。
+
+核心函数：
+
+guan_buildInvertedIndex(products)
+
+guan_searchByIndex(query, page)
+
+guan_debounce(fn, delay)
+
+该算法与后端搜索接口互补：后端负责数据库检索与分页，前端倒排索引用于输入即反馈和演示算法能力；报告中说明二者边界，避免重复计算。
+
+十、交互、动画与静态资源
+10.1 JavaScript效果不少于6个
+编号	效果	用途
+1	轮播图	首页推荐位自动/手动切换
+2	Tab选项卡	首页分类内容切换
+3	搜索过滤	搜索页倒排索引+防抖
+4	滚动监听	导航吸顶、返回顶部
+5	本地存储	搜索历史、收藏、购物车、交互日志
+6	表单校验	登录、注册、后台表单
+7	分页渲染	列表页与后台列表
+10.2 动画不少于3处，覆盖至少2种
+编号	类型	效果
+1	transition	商品卡片悬停/按压反馈，0.3s ease
+2	animation	轮播指示点呼吸动画，1.5s infinite
+3	canvas	首页背景粒子或加载动效，requestAnimationFrame
+10.3 静态资源规范
+图片、图标、字体全部本地存放。
+
+使用本地iconfont图标不少于3处。
+
+不使用带文字截图充当页面图片。
+
+不使用任何CDN链接。
+
+页面文字由HTML与CSS实现。
+
+十一、目录结构与命名规范
+text
+project/
+├── index.html
+├── list.html
+├── detail.html
+├── login.html
+├── register.html
+├── profile.html
+├── search.html
+├── about.html
+├── cart.html
+├── admin/
+│   ├── login.html
+│   ├── dashboard.html
+│   ├── products.html
+│   ├── categories.html
+│   └── users.html
+├── css/
+│   └── guanzhongyu.css
+├── js/
+│   ├── guan_common.js
+│   ├── guan_index.js
+│   ├── guan_detail.js
+│   ├── guan_search.js
+│   ├── guan_recommend.js
+│   ├── guan_auth.js
+│   └── guan_admin.js
+├── images/
+├── fonts/
+├── data/
+│   └── interactions.json
+├── backend/
+│   ├── app.js
+│   ├── db.js
+│   ├── routes/
+│   ├── sql/
+│   └── .env.example
+├── docs/
+│   ├── api-doc.md
+│   ├── database-doc.md
+│   └── prompt-log.md
+├── agents.md
+└── README.md
+命名约定：
+
+类名、变量、函数、表名以本人姓或名拼音开头，统一使用guan_，如guan_nav、guan_cosineSimilarity、guan_product。
+
+公共样式文件使用本人姓名全拼：guanzhongyu.css。
+
+文件、目录全部英文命名，不使用汉字文件名。
+
+首页必须为index.html。
+
+每个文件头部注释包含姓名、学号、时间，例如：管忠煜 24002060402 2026-12-03。
+
+agents.md写明命名约定、目录约定、代码风格。
+
+README.md包含项目概况、技术架构、本地运行步骤。
+
+十二、本地运行与发布
+12.1 本地运行
+克隆仓库，进入backend/。
+
+复制.env.example为.env，配置数据库路径与DashScope API Key。
+
+执行npm install。
+
+执行建表与测试数据初始化脚本。
+
+启动后端npm run dev。
+
+使用Live Server或后端静态托管访问前台页面。
+
+使用Apifox/Postman测试接口。
+
+12.2 发布与提交
+使用Git管理版本，提交不少于3次，提交信息使用feat:、fix:、docs:等前缀。
+
+推送至GitHub/Gitee并设为公开，或使用网络平台发布。
+
+提交源码包，不包含node_modules和.env。
+
+提交提示词记录docs/prompt-log.md、接口文档docs/api-doc.md、数据库文档docs/database-doc.md、演示视频、项目报告。
+
+演示视频MP4，1—3分钟，本人出镜或语音讲解，包含项目介绍、核心功能演示、技术亮点、AI使用说明。
+
+十三、项目创新点与实用价值
+LLM与购物决策链路真实结合：AI导购读取当前商品、尺码表、推荐列表和用户身高体重，不是通用聊天框，回答有真实数据上下文。
+
+密钥后端代理：LLM调用经后端封装，API Key不暴露在前端，符合安全与评分要求。
+
+轻量级推荐算法可解释：Item-Based协同过滤使用余弦相似度，评分行为来自浏览、收藏、加购，答辩可逐行讲解。
+
+前端倒排索引提升搜索体验：搜索页输入即反馈，配合防抖与分页，体现前端算法优化。
+
+后台数据与前台智能功能联动：后台修改商品价格、标签、分类后，前台列表、详情、推荐、AI回答同步变化，形成完整数据驱动证据链。
+
+移动端淘宝链路完整：首页、列表、详情、搜索、购物车、登录注册、个人中心、AI导购、后台管理形成闭环。
+
+十四、成果物与评分项对应
+评分项	本项目对应成果
+网站总体设计	9个前台页面+5个后台页面，viewport正确，结构完整
+目录结构	前后端分离，资源分类，README完整
+项目规范与命名	guan_前缀、guanzhongyu.css、agents.md、文件头注释
+页面相似度	参考淘宝移动端截图/原型稿，详情页与首页高精度还原说明
+总体风格	统一移动端配色、间距、卡片风格
+静态资源	本地图片、iconfont≥3处，无CDN
+列表与详情	列表Flex/Grid，详情URL传参按id加载
+JS效果	轮播、Tab、搜索、滚动、本地存储、表单校验、分页
+动画	transition、animation、canvas
+数据与接口	≥5个接口，统一响应，SQLite真实数据库
+登录注册	token保持、密码哈希、401拦截
+后台管理	商品/分类/用户三实体CRUD、搜索、分页
+图表	ECharts仪表盘，统计接口真实数据
+LLM调用	AI导购助手，后端代理，报告说明目的/方式/效果
+开发过程记录	提示词≥10条、接口文档、数据库文档
+视频与报告	MP4演示视频、完整项目报告
+项目发布	Git公开仓库，提交≥3次，规范提交信息
+扩展技术	Item-CF、倒排索引、防抖分页、AI代理
+创新与实用	AI导购与推荐搜索算法融入淘宝购物链路
+项目问答	可结合源码讲解LLM调用、CF相似度、倒排索引、鉴权流程
+十五、风险规避与开发计划
+15.1 风险规避
+API Key安全：只放在后端.env，提交时排除.env，前端不出现密钥。
+
+提示词记录不足：从第一天开始记录，每次AI提问保存时间、模型、提示词，不少于10条，统一记录在docs/prompt-log.md。
+
+CDN误用：ECharts、iconfont、图片全部本地下载，提交前全局搜索http://、https://确认无外链资源。
+
+算法代码难讲解：为guan_recommend.js和guan_search.js写清注释与函数说明，答辩前准备一段数据流转演示。
+
+后台数据与前台脱节：确保详情页、推荐、AI导购均读取同一数据库商品数据，后台修改后前台可见变化。
+
+提交不规范：按功能拆分提交，使用feat:、fix:、docs:前缀，避免一次性push。
+
+15.2 开发阶段安排
+阶段	主要任务	产出
+第1阶段	选题、页面规划、Git仓库、agents.md、README	页面清单、仓库、规则文件
+第2阶段	实体设计、建表、接口设计、接口测试	数据库文档、接口文档、测试截图
+第3阶段	前台8—9页、公共CSS、JS效果、动画	前台页面与运行截图
+第4阶段	登录注册、token鉴权、后台CRUD、仪表盘	后台页面与鉴权截图
+第5阶段	AI导购、Qwen调用、提示词记录、推荐与搜索算法	AI功能截图、算法说明、提示词记录
+第6阶段	功能自查、兼容性测试、Git发布	发布链接、测试记录
+第7阶段	演示视频、项目报告、答辩准备	视频、报告、答辩材料
+十六、README摘要版
+本项目为《高级网页设计I》三级项目，作者管忠煜，学号24002060402，选题为“淘宝网页的模仿与制作”，采用移动端实现。前台包含首页、列表、详情、搜索、登录、注册、个人中心、关于、购物车等页面；后端采用Node.js + Express + SQLite，提供统一JSON接口，实现登录注册、token鉴权、商品/分类/用户三实体后台CRUD、搜索分页与ECharts仪表盘。项目在商品详情页实现“AI导购助手”，由后端代理调用Qwen模型，结合商品数据、尺码表、推荐列表和用户身高体重生成导购建议，密钥不暴露前端。前端使用原生JavaScript实现Item-Based协同过滤推荐与倒排索引搜索算法，配合防抖与分页提升移动端体验。项目全程使用Git管理，资源全部本地化，不使用任何CDN与前端框架。命名前缀统一为guan_，公共样式文件为css/guanzhongyu.css，文件头注释统一标注“管忠煜 24002060402 2026-12-03”。

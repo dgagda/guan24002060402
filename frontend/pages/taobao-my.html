@@ -1,0 +1,82 @@
+<!--
+  姓名：管忠煜 | 学号：24002060402 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+  「我的」页：用户信息 + 功能入口 + 管理端首页地址（作业要求放此页）
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>我的 · 淘宝网站的模仿与制作 | 管忠煜 24002060402</title>
+  <link rel="stylesheet" href="../fonts/iconfont.css" />
+  <link rel="stylesheet" href="../css/taobao.css" />
+  <link rel="stylesheet" href="../css/taobao-my.css" />
+  <link rel="stylesheet" href="../css/taobao-mobile.css" />
+  <link rel="stylesheet" href="../css/guan-mobile-shell.css" />
+</head>
+<body>
+  <header class="guan-topbar">
+    <div class="guan-topbar-inner">
+      <a href="taobao.html" class="guan-topbar-back">← 返回淘宝首页</a>
+      <div id="guan_auth-area" class="guan-auth-area"></div>
+    </div>
+  </header>
+
+  <main class="guan-my-wrap">
+    <!-- 用户信息卡片 -->
+    <section class="guan-my-profile" id="guan_my-profile">
+      <p class="guan-loading">加载中...</p>
+    </section>
+
+    <!-- 功能入口 -->
+    <section class="guan-my-menu">
+      <a class="guan-my-item" href="taobao-cart.html">
+        <i class="iconfont icon-gouwuche"></i>
+        <span>我的购物车</span>
+        <i class="iconfont icon-gengduo guan-my-arrow"></i>
+      </a>
+      <a class="guan-my-item" href="javascript:;" id="guan_my-orders">
+        <i class="iconfont icon-jifen"></i>
+        <span>我的订单</span>
+        <i class="iconfont icon-gengduo guan-my-arrow"></i>
+      </a>
+      <a class="guan-my-item" href="database.html">
+        <i class="iconfont icon-shangcheng"></i>
+        <span>数据库连接测试</span>
+        <i class="iconfont icon-gengduo guan-my-arrow"></i>
+      </a>
+    </section>
+
+    <!-- 管理端首页地址（作业要求：加在我的页面中） -->
+    <section class="guan-admin-block">
+      <h2 class="guan-admin-title"><i class="iconfont icon-faxian"></i> 管理端首页</h2>
+      <p class="guan-admin-desc">后台管理入口地址（商品 / 用户 / 购物车数据概览）</p>
+      <div class="guan-admin-url-row">
+        <code id="guan_admin-url" class="guan-admin-url">http://localhost:402/pages/admin.html</code>
+        <button id="guan_copy-admin-btn" class="guan-copy-btn">复制</button>
+      </div>
+      <a href="admin.html" class="guan-admin-open">进入管理端首页 →</a>
+    </section>
+  </main>
+
+  <footer class="guan-footer">
+    © 2026 管忠煜 · 24002060402 · 淘宝网站的模仿与制作（模仿类课程项目）
+  </footer>
+
+  <!-- 移动端底部 Tab 栏 -->
+  <nav class="guan-tabbar">
+    <a class="guan-tab-item" href="taobao.html">
+      <i class="iconfont icon-shouye"></i><span>首页</span>
+    </a>
+    <a class="guan-tab-item" href="taobao-cart.html">
+      <i class="iconfont icon-gouwuche"></i><span>购物车</span>
+    </a>
+    <a class="guan-tab-item guan-tab-item-active" href="taobao-my.html">
+      <i class="iconfont icon-wode"></i><span>我的</span>
+    </a>
+  </nav>
+
+  <script src="../js/taobao-common.js"></script>
+  <script src="../js/taobao-my.js"></script>
+</body>
+</html>

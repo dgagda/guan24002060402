@@ -23,6 +23,10 @@ body {
   height: 100%;
 }
 
+html {
+  background: #0b1020;
+}
+
 body {
   font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
   background: linear-gradient(135deg, #0f1530 0%, #1b1f3a 50%, #10162e 100%);
@@ -30,11 +34,14 @@ body {
   overflow-x: hidden;
 }
 
-/* canvas 背景铺满全屏 */
+/* canvas 背景限制在手机宽度内 */
 #guan_bg-canvas {
   position: fixed;
-  inset: 0;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
   width: 100%;
+  max-width: 520px;
   height: 100%;
   z-index: 0;
 }
@@ -42,12 +49,12 @@ body {
 .guan-container {
   position: relative;
   z-index: 1;
-  max-width: 760px;
+  max-width: 520px;
   margin: 0 auto;
-  padding: 60px 24px 40px;
+  padding: 36px 18px 24px;
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 20px;
   min-height: 100vh;
 }
 
@@ -68,8 +75,8 @@ body {
 }
 
 .guan-hero h1 {
-  font-size: 52px;
-  letter-spacing: 8px;
+  font-size: 40px;
+  letter-spacing: 5px;
   background: linear-gradient(90deg, #9db4ff, #e0e7ff, #9db4ff);
   -webkit-background-clip: text;
   background-clip: text;
@@ -110,13 +117,13 @@ body {
   background: var(--guan-card-bg);
   border: 1px solid var(--guan-border);
   border-radius: 16px;
-  padding: 28px 28px 20px;
+  padding: 20px 18px 14px;
   backdrop-filter: blur(10px);
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
 }
 
 .guan-nav-card h2 {
-  font-size: 22px;
+  font-size: 19px;
   margin-bottom: 6px;
   letter-spacing: 2px;
 }
@@ -138,8 +145,8 @@ body {
 .guan-page-list a {
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 14px 18px;
+  gap: 12px;
+  padding: 12px 14px;
   border-radius: 12px;
   border: 1px solid transparent;
   background: rgba(255, 255, 255, 0.04);
@@ -183,7 +190,7 @@ body {
 
 @media (max-width: 600px) {
   .guan-hero h1 {
-    font-size: 38px;
-    letter-spacing: 4px;
+    font-size: 36px;
+    letter-spacing: 3px;
   }
 }

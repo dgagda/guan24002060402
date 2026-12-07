@@ -1,0 +1,72 @@
+<!--
+  姓名：管忠煜 | 学号：24002060402 | 时间：2026-11-30 | 大模型：GLM-5.3-Flash
+  淘宝购物首页：搜索框 + 分类导航 + 商品卡片网格，点击商品进详情
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>淘宝网站的模仿与制作 · 首页 | 管忠煜 24002060402</title>
+  <link rel="stylesheet" href="../fonts/iconfont.css" />
+  <link rel="stylesheet" href="../css/taobao.css" />
+  <link rel="stylesheet" href="../css/taobao-mobile.css" />
+  <link rel="stylesheet" href="../css/guan-mobile-shell.css" />
+</head>
+<body>
+  <!-- 顶部橙色横幅 -->
+  <header class="guan-topbar">
+    <div class="guan-topbar-inner">
+      <a href="../index.html" class="guan-topbar-back">← 项目首页</a>
+      <div id="guan_auth-area" class="guan-auth-area"></div>
+    </div>
+  </header>
+
+  <!-- 搜索区 -->
+  <section class="guan-search-section">
+    <h1 class="guan-logo">淘宝<span class="guan-logo-sub">· 模仿版</span></h1>
+    <div class="guan-search-box">
+      <input type="text" id="guan_search-input" placeholder="搜索商品名称，如：耳机 / 保温杯 / 坚果" />
+      <button id="guan_search-btn" class="guan-search-btn"><i class="iconfont icon-sousuo"></i> 搜索</button>
+    </div>
+    <div class="guan-cart-entry">
+      <a href="taobao-cart.html"><i class="iconfont icon-gouwuche"></i> 我的购物车</a>
+    </div>
+  </section>
+
+  <!-- 分类导航 -->
+  <nav class="guan-category-nav" id="guan_category-nav">
+    <button class="guan-cat-btn guan-cat-btn-active" data-guan-category="">全部</button>
+    <button class="guan-cat-btn" data-guan-category="数码电子">数码电子</button>
+    <button class="guan-cat-btn" data-guan-category="服饰鞋包">服饰鞋包</button>
+    <button class="guan-cat-btn" data-guan-category="家居日用">家居日用</button>
+    <button class="guan-cat-btn" data-guan-category="美妆个护">美妆个护</button>
+    <button class="guan-cat-btn" data-guan-category="食品零食">食品零食</button>
+  </nav>
+
+  <!-- 商品列表 -->
+  <main class="guan-product-grid" id="guan_product-grid">
+    <p class="guan-loading">商品加载中...</p>
+  </main>
+
+  <footer class="guan-footer">
+    © 2026 管忠煜 · 24002060402 · 淘宝网站的模仿与制作（模仿类课程项目）
+  </footer>
+
+  <!-- 移动端底部 Tab 栏 -->
+  <nav class="guan-tabbar">
+    <a class="guan-tab-item guan-tab-item-active" href="taobao.html">
+      <i class="iconfont icon-shouye"></i><span>首页</span>
+    </a>
+    <a class="guan-tab-item" href="taobao-cart.html">
+      <i class="iconfont icon-gouwuche"></i><span>购物车</span>
+    </a>
+    <a class="guan-tab-item" href="taobao-my.html">
+      <i class="iconfont icon-wode"></i><span>我的</span>
+    </a>
+  </nav>
+
+  <script src="../js/taobao-common.js"></script>
+  <script src="../js/taobao.js"></script>
+</body>
+</html>

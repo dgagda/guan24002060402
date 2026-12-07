@@ -1,0 +1,196 @@
+/*
+ * 姓名：管忠煜 | 学号：24002060402 | 时间：2026-11-30 | 大模型：GLM-5.3-Flash
+ * 数据库连接测试页样式（所有类名以 guan_ 开头）
+ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  background: #0a1220;
+}
+
+body {
+  min-height: 100vh;
+  font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+  background: linear-gradient(135deg, #0f1a33 0%, #1b2a4d 60%, #24356b 100%);
+  color: #e8eeff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.guan-container {
+  width: 100%;
+  max-width: 100%;
+}
+
+.guan-hero {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.guan-badge {
+  display: inline-block;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: rgba(140, 170, 255, 0.15);
+  border: 1px solid rgba(140, 170, 255, 0.4);
+  color: #a8c0ff;
+  font-size: 13px;
+  letter-spacing: 1px;
+  margin-bottom: 14px;
+}
+
+.guan-hero h1 {
+  font-size: 28px;
+  letter-spacing: 2px;
+  background: linear-gradient(90deg, #a8c0ff, #6ea8ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.guan-student-id {
+  margin-top: 8px;
+  color: #93a3c9;
+  font-size: 14px;
+}
+
+/* 表单卡片 */
+.guan-form-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(140, 170, 255, 0.25);
+  border-radius: 16px;
+  padding: 20px;
+  backdrop-filter: blur(6px);
+}
+
+.guan-form-card h2 {
+  font-size: 18px;
+  margin-bottom: 20px;
+  color: #c6d4ff;
+}
+
+.guan-field {
+  margin-bottom: 16px;
+}
+
+.guan-field label {
+  display: block;
+  font-size: 13px;
+  color: #93a3c9;
+  margin-bottom: 6px;
+}
+
+.guan-field input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(140, 170, 255, 0.35);
+  background: rgba(10, 18, 40, 0.6);
+  color: #e8eeff;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.guan-field input:focus {
+  border-color: #6ea8ff;
+  box-shadow: 0 0 0 3px rgba(110, 168, 255, 0.2);
+}
+
+.guan-field-readonly input[readonly] {
+  color: #93a3c9;
+  background: rgba(10, 18, 40, 0.35);
+  cursor: not-allowed;
+}
+
+.guan-btn {
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #4d7dff, #6ea8ff);
+  color: #fff;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.2s, opacity 0.2s;
+}
+
+.guan-btn:hover {
+  box-shadow: 0 6px 18px rgba(77, 125, 255, 0.4);
+  transform: translateY(-1px);
+}
+
+.guan-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* 结果提示区 */
+.guan-result {
+  margin-top: 20px;
+  border-radius: 12px;
+  padding: 16px;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.guan-result-hidden {
+  display: none;
+}
+
+/* 成功提示 */
+.guan-result-success {
+  background: rgba(40, 167, 100, 0.15);
+  border: 1px solid rgba(60, 200, 130, 0.55);
+}
+
+/* 失败提示 */
+.guan-result-error {
+  background: rgba(220, 60, 70, 0.12);
+  border: 1px solid rgba(235, 90, 100, 0.55);
+}
+
+.guan-result-msg {
+  font-weight: bold;
+}
+
+.guan-result-success .guan-result-msg {
+  color: #7fe0a8;
+}
+
+.guan-result-error .guan-result-msg {
+  color: #ff9aa2;
+}
+
+.guan-result-detail {
+  margin-top: 10px;
+  font-family: Consolas, monospace;
+  font-size: 12px;
+  color: #b9c6e8;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+/* 返回链接 */
+.guan-back {
+  text-align: center;
+  margin-top: 24px;
+}
+
+.guan-back a {
+  color: #8fb2ff;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.guan-back a:hover {
+  text-decoration: underline;
+}

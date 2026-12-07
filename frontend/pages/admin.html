@@ -1,0 +1,66 @@
+<!--
+  姓名：管忠煜 | 学号：24002060402 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+  管理端首页：数据统计概览 + 商品管理列表（只读），入口地址挂在「我的」页
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>管理端首页 · 淘宝网站的模仿与制作 | 管忠煜 24002060402</title>
+  <link rel="stylesheet" href="../fonts/iconfont.css" />
+  <link rel="stylesheet" href="../css/guan-mobile-shell.css" />
+  <link rel="stylesheet" href="../css/admin.css" />
+</head>
+<body>
+  <header class="guan-admin-header">
+    <div class="guan-admin-header-inner">
+      <h1 class="guan-admin-logo"><i class="iconfont icon-shangcheng"></i> 淘宝网站 · 管理端</h1>
+      <div class="guan-admin-header-links">
+        <a href="taobao.html">前台首页</a>
+        <a href="taobao-my.html">我的</a>
+        <a href="../index.html">项目首页</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="guan-admin-main">
+    <!-- 统计卡片 -->
+    <section class="guan-stats" id="guan_stats">
+      <p class="guan-loading">统计数据加载中...</p>
+    </section>
+
+    <!-- 商品管理 -->
+    <section class="guan-admin-panel">
+      <div class="guan-panel-head">
+        <h2>商品管理</h2>
+        <span class="guan-panel-sub">共 <b id="guan_product-count">0</b> 件商品（只读展示）</span>
+      </div>
+      <div class="guan-table-wrap">
+        <table class="guan-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>图片</th>
+              <th>商品名称</th>
+              <th>分类</th>
+              <th>价格</th>
+              <th>销量</th>
+              <th>库存</th>
+            </tr>
+          </thead>
+          <tbody id="guan_product-tbody">
+            <tr><td colspan="7" class="guan-td-empty">加载中...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="guan-admin-footer">
+    © 2026 管忠煜 · 24002060402 · 管理端首页
+  </footer>
+
+  <script src="../js/admin.js"></script>
+</body>
+</html>

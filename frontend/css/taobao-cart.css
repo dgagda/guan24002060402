@@ -1,0 +1,153 @@
+/*
+ * 姓名：管忠煜 | 学号：24002060402 | 时间：2026-12-03 | 大模型：GLM-5.3-Flash
+ * 购物车页样式（所有类名以 guan_ 开头）
+ */
+.guan-cart-wrap {
+  max-width: 900px;
+  margin: 24px auto 40px;
+  padding: 0 16px;
+}
+
+.guan-cart-title {
+  font-size: 24px;
+  color: #333;
+  margin-bottom: 16px;
+}
+
+.guan-cart-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.guan-cart-item {
+  background: #fff;
+  border-radius: 10px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.guan-cart-img {
+  width: 86px;
+  height: 86px;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+}
+
+.guan-cart-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.guan-cart-name {
+  color: #333;
+  text-decoration: none;
+  font-size: 15px;
+  line-height: 1.5;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.guan-cart-name:hover { color: #ff5000; }
+
+.guan-cart-price {
+  margin-top: 8px;
+  color: #ff5000;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.guan-cart-ops {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.guan-qty-box {
+  display: flex;
+  align-items: center;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.guan-qty-btn {
+  border: none;
+  background: #f7f7f7;
+  width: 30px;
+  height: 30px;
+  font-size: 15px;
+  cursor: pointer;
+  color: #555;
+}
+
+.guan-qty-btn:hover { background: #eee; }
+
+.guan-qty-num {
+  min-width: 40px;
+  text-align: center;
+  font-size: 15px;
+}
+
+.guan-item-subtotal {
+  font-size: 14px;
+  color: #666;
+  min-width: 90px;
+  text-align: right;
+}
+
+.guan-del-btn {
+  border: none;
+  background: none;
+  color: #999;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.guan-del-btn:hover { color: #e5444a; }
+
+/* 结算栏 */
+.guan-cart-footer {
+  margin-top: 18px;
+  background: #fff;
+  border-radius: 10px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 22px;
+}
+
+.guan-cart-total {
+  font-size: 17px;
+  color: #333;
+}
+
+.guan-cart-total span#guan_total-price {
+  color: #ff5000;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.guan-checkout-btn {
+  border: none;
+  background: linear-gradient(90deg, #ff5000, #ff6a00);
+  color: #fff;
+  font-size: 16px;
+  font-weight: bold;
+  padding: 12px 36px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.guan-checkout-btn:hover { opacity: 0.9; }
+
+.guan-empty-link { color: #ff5000; }
+
+/* 空态/加载态撑满 */
+.guan-cart-list .guan-empty { padding: 50px 0; background: #fff; border-radius: 10px; }

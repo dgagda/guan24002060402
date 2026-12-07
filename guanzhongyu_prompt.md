@@ -32,3 +32,78 @@
 
 > @C:\Users\ASUS\Desktop\supabasee提示词 .docx
 > （内容：在项目根目录创建 AGENTS.md 并写入规则：前端 frontend/ 原生 HTML/CSS/JS，建 css/、js/、fonts/、images/ 子目录；后台和数据库使用 Supabase，CDN 下载到本地，每个表里有 20 条有意义的模拟数据，所有修改的文件都在 frontend 目录，使用 supabase mcp；CSS 类名、JS 变量/函数名、数据库表名一律 guan_ 开头；每个文件头部注释块：姓名 | 学号 | 时间 | 大模型；记录文件 guanzhongyu_prompt.md、guan_database.md 一律追加写入；前端把服务器返回的数据和错误输出到 console；新建 HTML 页面后在 index.html 追加链接，detail 页面除外）
+
+## 2026-11-30 | GLM-5.3-Flash
+
+提示词全文：
+
+> @C:\Users\ASUS\Desktop\supabasee提示词 .docx
+> （内容为项目 AGENTS.md 规则：frontend 静态页面分类与 Trae 一键部署要求）
+
+执行结果：扫描 frontend/ 页面并分类 → index.html 无后端接口依赖（无 fetch/axios/ajax/supabase 调用），
+判定为可部署静态页；backend/ 目录依赖 Node.js 服务端，排除部署。已将 frontend/index.html
+（含 css/style.css、js/main.js）部署至 Trae 静态站点 guanzhongyu-web-portfolio，部署 ID dep_6b0d339c0f4343c8ef8e014f。
+
+## 2026-11-30 | GLM-5.3-Flash
+
+提示词全文：
+
+> 测试数据库链接(mysql数据库需要，sqllite不需要)
+> 创建database.html页面，输入用户名，密码，链接数据库，数据库使用mysql，
+> 成功和错误都有提示，默认用户名root，密码060502
+
+执行结果：新增 backend/controllers/guan_dbController.js（POST /api/db/connect 连接测试接口，
+含 allowPublicKeyRetrieval 修复与错误码翻译）、路由挂载、server.js 增加 express.json()；
+新建 frontend/pages/database.html + css/database.css + js/database.js（默认 root/060502，
+成功绿色提示/失败红色提示，数据与错误均输出到控制台）；frontend/index.html 追加入口链接。
+实测：正确密码返回连接成功，错误密码/不存在用户返回"用户名或密码错误"，空参数返回参数校验提示。
+
+## 2026-11-30 | GLM-5.3-Flash
+
+提示词全文：
+
+> 我的选题是淘宝购物网页
+
+执行结果：进入计划模式并确认范围（MySQL 方案 / 标准版 4 页面 / 更新首页选题），产出计划文件 .trae/documents/taobao-shopping-site-plan.md，获用户批准。
+
+## 2026-12-03 | GLM-5.3-Flash
+
+提示词全文：
+
+> 大作业1阶段任务:创建目录，创建规则，初始化项目，链接数据库和查看结果(网页)…在iconfont目录选择图标并下载到frontend目录下的fonts目录，寻找合适的图片并下载到frontend目录的images目录下，注意图片名不要带汉字，尽量有意义。照片你给我找 我的是淘宝网页的模仿与制作
+
+执行结果：目录/规则/初始化/数据库连接测试此前已完成；本轮补齐淘宝主体功能：3 张表各 20 条模拟数据（SQL 追加至 backend/guan_database.md）、8 个 REST 接口（追加至 backend/guan_interface.md）、10 张 AI 生成商品图（frontend/images/guan_img_*.jpg，无汉字命名）、4 个新页面（taobao/taobao-detail/taobao-cart/taobao-login）+ 公共脚本 taobao-common.js、index.html 选题文案改为"淘宝购物网页（模仿与制作）"并追加 3 个入口；iconfont 图标下载进行中。
+
+补充（2026-12-03）：iconfont 字体包（项目 id 5244824，含 iconfont.css/woff/woff2/ttf/js/json）由本人自行下载，位于桌面 download.zip；本次将其解压集成到 frontend/fonts/，并把 icon-sousuo/icon-gouwuche/icon-shanchu/icon-denglu 图标接入淘宝首页、购物车、登录页；图标渲染经浏览器验证通过。
+
+## 2026-12-03 | DeepSeek-V4.1-Flash
+
+提示词全文：
+
+> 项目名称 改为淘宝网站的模仿与制作
+
+执行结果：frontend/index.html 项目名称改为"淘宝网站的模仿与制作"；同步更新 taobao/taobao-detail/taobao-cart/taobao-login 四个页面的标题与页脚项目名。
+
+## 2026-12-03 | DeepSeek-V4.1-Flash
+
+提示词全文：
+
+> 项目名称是淘宝网站的模仿与制作（附图：完成项目的规划，项目是移动端，项目名称 X网站的模仿与制作，管理端首页地址加在我的页面中）
+
+执行结果：新增管理端统计接口 /api/admin/stats；新建移动端适配样式 taobao-mobile.css（≤640px 两列布局 + 底部 Tab：首页/购物车/我的）并接入 taobao、taobao-detail、taobao-cart 三页；新建「我的」页 taobao-my.html（用户信息 + 功能入口 + 可复制的管理端首页地址 http://localhost:402/pages/admin.html）；新建管理端首页 admin.html（4 项统计卡片 + 20 条商品只读表格）；编写《项目规划.md》；index.html 追加两个页面入口。
+
+## 2026-12-03 | DeepSeek-V4.1-Flash
+
+提示词全文：
+
+> 把整个站点改造成纯手机端页面
+
+执行结果：全站改为纯移动端——新建 guan-mobile-shell.css（body 固定 520px 手机宽度居中、Tab 栏按手机宽度居中）并接入全部 8 个页面；taobao-mobile.css 去掉媒体查询改为全局生效；admin.css、style.css、database.css 由桌面布局改为手机布局；main.js canvas 宽度限制 520px；项目规划.md 终端形态更新为"纯移动端"。
+
+## 2026-12-07 | DeepSeek-V4.1-Flash
+
+提示词全文：
+
+> 阶段2: 你的题目:淘宝网站的模仿与制作 项目:移动端 告知ai的功能: git仓库地址: https://github.com/dgagda/guan24002060402.git 硅基流动 api-key: curl --request POST --url https://api.siliconflow.cn/v1/chat/completions -H "Content-Type: application/json" -H "Authorization: Bearer YOUR API KEY" -d "model": "deepseek-ai/DeepSeek-V4-Flash" ...（消息不完整，API Key 为占位符）
+
+执行结果：整理阶段二产出——新增 docs/database-doc.md（数据库文档）、docs/api-doc.md（接口文档，11 个接口）、docs/prompt-log.md（提示词汇总 11 条）；重写 README.md（项目概况/页面清单/技术栈/运行步骤/文档索引）；.gitignore 增加 .trae/、.trae-html-share-packages/、font/ 排除；配置远程仓库并提交推送。

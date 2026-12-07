@@ -14,6 +14,9 @@ const guan_port = process.env.PORT || 402;
 // 支持所有跨域访问
 guan_app.use(cors());
 
+// 解析 JSON 请求体（数据库连接测试等 POST 接口需要）
+guan_app.use(express.json());
+
 // RESTful 接口统一挂载在 /api/ 前缀下
 guan_app.use('/api', guan_routes);
 

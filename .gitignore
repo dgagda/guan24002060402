@@ -19,3 +19,10 @@ Thumbs.db
 # 编辑器
 .idea/
 .vscode/
+
+# AI 工具本地目录
+.trae/
+.trae-html-share-packages/
+
+# iconfont 原始下载包（字体已整理至 frontend/fonts/）
+font/

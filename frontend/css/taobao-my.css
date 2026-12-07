@@ -1,0 +1,149 @@
+/*
+ * 姓名：管忠煜 | 学号：24002060402 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+ * 「我的」页样式（类名 guan_ 开头）
+ */
+.guan-my-wrap {
+  max-width: 720px;
+  margin: 18px auto 30px;
+  padding: 0 16px;
+}
+
+/* 用户卡片 */
+.guan-my-profile {
+  background: linear-gradient(135deg, #ff5000, #ff8a00);
+  border-radius: 14px;
+  padding: 22px 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #fff;
+}
+
+.guan-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: #ff5000;
+  font-size: 24px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+}
+
+.guan-avatar-guest { color: #bbb; }
+
+.guan-profile-info { flex: 1; min-width: 0; }
+
+.guan-profile-name { font-size: 19px; font-weight: bold; }
+
+.guan-profile-id { font-size: 13px; opacity: 0.85; margin-top: 4px; }
+
+.guan-profile-login {
+  background: #fff;
+  color: #ff5000;
+  font-size: 14px;
+  font-weight: bold;
+  text-decoration: none;
+  padding: 8px 18px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* 功能列表 */
+.guan-my-menu {
+  margin-top: 14px;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.guan-my-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 16px;
+  color: #333;
+  text-decoration: none;
+  font-size: 15px;
+  border-bottom: 1px solid #f2f2f2;
+}
+
+.guan-my-item:last-child { border-bottom: none; }
+
+.guan-my-item .iconfont { color: #ff5000; font-size: 19px; }
+
+.guan-my-item span { flex: 1; }
+
+.guan-my-arrow { color: #ccc !important; font-size: 14px !important; }
+
+/* 管理端地址块 */
+.guan-admin-block {
+  margin-top: 14px;
+  background: #fff;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.guan-admin-title {
+  font-size: 16px;
+  color: #333;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.guan-admin-title .iconfont { color: #ff5000; font-size: 18px; }
+
+.guan-admin-desc {
+  margin-top: 6px;
+  font-size: 13px;
+  color: #999;
+}
+
+.guan-admin-url-row {
+  margin-top: 12px;
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.guan-admin-url {
+  flex: 1;
+  min-width: 0;
+  background: #fafafa;
+  border: 1px dashed #ddd;
+  border-radius: 8px;
+  padding: 9px 10px;
+  font-size: 12px;
+  color: #ff5000;
+  overflow-x: auto;
+  white-space: nowrap;
+  font-family: Consolas, Monaco, monospace;
+}
+
+.guan-copy-btn {
+  border: none;
+  background: #ff5000;
+  color: #fff;
+  font-size: 13px;
+  padding: 0 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.guan-copy-btn:hover { opacity: 0.9; }
+
+.guan-admin-open {
+  display: inline-block;
+  margin-top: 12px;
+  color: #ff5000;
+  font-size: 14px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.guan-admin-open:hover { text-decoration: underline; }

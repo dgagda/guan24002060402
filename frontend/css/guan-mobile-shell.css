@@ -1,0 +1,20 @@
+/*
+ * 姓名：管忠煜 | 学号：24002060402 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+ * 全站纯移动端外壳：所有页面固定为手机宽度（520px）居中显示，桌面浏览器中呈手机屏效果
+ */
+html { background: #e6e8ec; }
+
+body {
+  max-width: 520px;
+  margin: 0 auto;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.12);
+}
+
+/* 底部固定 Tab 栏按手机宽度居中 */
+.guan-tabbar {
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 520px;
+}

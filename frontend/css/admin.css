@@ -1,0 +1,193 @@
+/*
+ * 姓名：管忠煜 | 学号：24002060402 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+ * 管理端首页样式：深色头部 + 统计卡片 + 商品表格（移动端可横向滚动）
+ */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+  background: #f0f2f5;
+  color: #333;
+}
+
+/* 头部 */
+.guan-admin-header {
+  background: #1f2430;
+  color: #fff;
+}
+
+.guan-admin-header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.guan-admin-logo {
+  font-size: 19px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.guan-admin-logo .iconfont { color: #ff6a00; }
+
+.guan-admin-header-links {
+  display: flex;
+  gap: 18px;
+}
+
+.guan-admin-header-links a {
+  color: #c8ccd4;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.guan-admin-header-links a:hover { color: #fff; }
+
+/* 主体 */
+.guan-admin-main {
+  max-width: 1200px;
+  margin: 20px auto;
+  padding: 0 20px;
+}
+
+/* 统计卡片 */
+.guan-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+}
+
+.guan-stat-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.guan-stat-card .iconfont {
+  font-size: 30px;
+  color: #ff5000;
+  background: #fff3ec;
+  border-radius: 10px;
+  padding: 10px;
+}
+
+.guan-stat-value {
+  font-size: 24px;
+  font-weight: bold;
+  color: #1f2430;
+  line-height: 1.2;
+}
+
+.guan-stat-label {
+  font-size: 13px;
+  color: #999;
+  margin-top: 4px;
+}
+
+/* 面板 */
+.guan-admin-panel {
+  margin-top: 18px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+}
+
+.guan-panel-head {
+  padding: 16px 18px;
+  border-bottom: 1px solid #f0f0f0;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.guan-panel-head h2 { font-size: 17px; color: #1f2430; }
+
+.guan-panel-sub { font-size: 13px; color: #999; }
+
+.guan-panel-sub b { color: #ff5000; }
+
+/* 表格 */
+.guan-table-wrap { overflow-x: auto; }
+
+.guan-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 760px;
+}
+
+.guan-table th {
+  background: #fafafa;
+  color: #666;
+  font-size: 13px;
+  font-weight: normal;
+  text-align: left;
+  padding: 11px 14px;
+  white-space: nowrap;
+}
+
+.guan-table td {
+  padding: 10px 14px;
+  border-top: 1px solid #f2f2f2;
+  font-size: 13px;
+  color: #444;
+  vertical-align: middle;
+}
+
+.guan-table tbody tr:hover { background: #fffaf7; }
+
+.guan-table-img {
+  width: 44px;
+  height: 44px;
+  object-fit: cover;
+  border-radius: 6px;
+  display: block;
+}
+
+.guan-td-name { max-width: 280px; }
+
+.guan-td-price { color: #ff5000; font-weight: bold; white-space: nowrap; }
+
+.guan-td-empty {
+  text-align: center;
+  color: #999;
+  padding: 40px 0 !important;
+}
+
+.guan-loading, .guan-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: #999;
+  padding: 40px 0;
+  font-size: 14px;
+}
+
+.guan-admin-footer {
+  text-align: center;
+  color: #aaa;
+  font-size: 13px;
+  padding: 6px 0 28px;
+}
+
+/* 纯移动端：手机宽度下的管理端布局 */
+.guan-admin-main { padding: 0 12px; margin: 14px auto; }
+.guan-admin-header-inner { padding: 12px 14px; }
+.guan-admin-logo { font-size: 16px; }
+.guan-admin-header-links { gap: 14px; }
+.guan-stats { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.guan-stat-card { padding: 14px; gap: 10px; }
+.guan-stat-card .iconfont { font-size: 22px; padding: 8px; }
+.guan-stat-value { font-size: 19px; }
