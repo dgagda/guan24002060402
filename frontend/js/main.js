@@ -13,8 +13,8 @@
   const guan_mouse = { x: null, y: null };
 
   function guan_resize() {
-    // 纯移动端：canvas 宽度限制为手机宽度（520px）
-    guan_width = guan_canvas.width = Math.min(window.innerWidth, 520);
+    // 全宽模式：canvas 铺满浏览器窗口
+    guan_width = guan_canvas.width = window.innerWidth;
     guan_height = guan_canvas.height = window.innerHeight;
   }
 

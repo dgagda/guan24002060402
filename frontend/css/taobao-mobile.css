@@ -1,10 +1,10 @@
 /*
- * 姓名：管忠煜 | 学号：24002060402 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
- * 移动端全局样式：全站固定手机布局（两列商品、底部 Tab 栏），不再区分桌面/手机
+ * 姓名：管忠煜 | 学号：24002060402 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+ * 全宽模式样式：所有页面铺满浏览器窗口（去掉手机宽度限制），保留底部 Tab 栏
  */
 body { padding-bottom: 64px; }
 
-/* 底部 Tab 栏（全站固定显示） */
+/* 底部 Tab 栏（全宽固定） */
 .guan-tabbar {
   position: fixed;
   left: 0;
@@ -34,90 +34,39 @@ body { padding-bottom: 64px; }
 
 .guan-tab-item-active { color: #ff5000; }
 
-/* 顶栏收紧 */
-.guan-topbar-inner { padding: 8px 12px; }
-.guan-auth-area { gap: 10px; font-size: 13px; }
-
-/* 搜索区纵向排列 */
-.guan-search-section {
-  flex-wrap: wrap;
-  gap: 10px;
-  padding: 14px 12px 10px;
+/* 各页面容器取消宽度上限，改为全宽铺满 */
+.guan-topbar-inner,
+.guan-search-section,
+.guan-category-nav,
+.guan-product-grid,
+.guan-detail-wrap,
+.guan-cart-wrap,
+.guan-login-wrap {
+  max-width: none;
 }
 
-.guan-logo { width: 100%; font-size: 24px; }
+.guan-topbar-inner { padding: 10px 24px; }
 
-.guan-search-box { width: 100%; }
+.guan-search-section { padding: 22px 24px 16px; }
 
-.guan-search-box input { padding: 9px 12px; font-size: 14px; }
+.guan-category-nav { padding: 0 24px 6px; }
 
-.guan-search-btn { padding: 0 16px; font-size: 14px; }
-
-.guan-cart-entry { display: none; }
-
-/* 分类横向滑动 */
-.guan-category-nav {
-  flex-wrap: nowrap;
-  overflow-x: auto;
-  gap: 8px;
-  padding: 0 12px 8px;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
-}
-
-.guan-category-nav::-webkit-scrollbar { display: none; }
-
-.guan-cat-btn {
-  flex: 0 0 auto;
-  white-space: nowrap;
-  padding: 6px 14px;
-  font-size: 13px;
-}
-
-/* 商品两列 */
 .guan-product-grid {
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
-  padding: 0 12px;
-  margin: 10px auto 20px;
+  padding: 0 24px;
+  margin: 16px auto 40px;
 }
 
-.guan-card-info { padding: 8px 10px 12px; }
-.guan-card-name { font-size: 13px; }
-.guan-card-price { font-size: 17px; margin-top: 6px; }
-.guan-card-meta { font-size: 11px; }
-
-/* 商品详情 */
-.guan-detail-wrap { max-width: 100%; padding: 0 12px; margin: 14px auto 20px; }
-.guan-detail-card { padding: 14px; gap: 16px; }
-.guan-detail-img { width: 100%; }
-.guan-detail-name { font-size: 18px; }
-.guan-detail-price { font-size: 26px; margin: 10px 0; }
-.guan-detail-actions { gap: 10px; margin-top: 18px; }
-.guan-btn-add, .guan-btn-cart { flex: 1; text-align: center; padding: 11px 0; font-size: 15px; }
-
-/* 购物车 */
-.guan-cart-wrap { padding: 0 12px; margin: 16px auto 20px; }
-.guan-cart-title { font-size: 20px; }
-.guan-cart-item { flex-wrap: wrap; gap: 10px; padding: 12px; }
-.guan-cart-img { width: 70px; height: 70px; }
-.guan-cart-ops { width: 100%; justify-content: space-between; gap: 10px; }
-.guan-item-subtotal { min-width: auto; }
-
-.guan-cart-footer {
-  position: sticky;
-  bottom: 64px;
-  z-index: 40;
-  padding: 12px 14px;
-  gap: 14px;
+.guan-detail-wrap {
+  padding: 0 24px;
+  margin: 20px auto 40px;
 }
 
-.guan-cart-total span#guan_total-price { font-size: 20px; }
-.guan-checkout-btn { padding: 10px 24px; font-size: 15px; }
+.guan-cart-wrap {
+  padding: 0 24px;
+  margin: 20px auto 40px;
+}
 
-/* 登录页 */
-.guan-login-wrap { padding: 20px 14px; }
-.guan-login-card { padding: 20px 16px; max-width: 100%; }
+.guan-login-wrap { padding: 40px 24px; }
 
-/* 页脚 */
-.guan-footer { padding: 14px 0 18px; font-size: 12px; }
+/* 页脚留出 Tab 栏高度 */
+.guan-footer { padding-bottom: 18px; }

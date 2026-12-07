@@ -147,3 +147,11 @@
 > 把这样变成这样（附 2 张截图：我的页窄屏居中状态 → 全宽铺满状态），并指明 http://localhost:402/pages/taobao-my.html
 
 执行结果：「我的」页取消手机外壳 520px 限制，改为全宽铺满窗口：taobao-my.html 移除 guan-mobile-shell.css；taobao-my.css 增加全宽覆盖（body 不限宽、顶栏与内容区无 1100/720 限制、左右内边距 24px），底部 Tab 栏恢复全宽贴底。实测 body 宽度 960 = 视口宽度，姓名仍为「管忠煜」，控制台无报错。
+
+## 2026-12-07 | DeepSeek-V4.1-Flash
+
+提示词全文：
+
+> 页面都变成这样（承接「我的」页全宽效果，要求全站页面统一为全宽铺满）
+
+执行结果：删除 guan-mobile-shell.css 并在 6 个页面移除引用（项目首页、淘宝首页、详情、购物车、登录、数据库测试）；taobao-mobile.css 重写为「全宽模式 + 底部 Tab 栏」；style.css 首页容器与 canvas 取消 520px 限制；main.js canvas 宽度改为窗口宽度；database.css 容器改为 900px 居中。实测 8 个页面 body 宽度均等于视口宽度（差额仅为滚动条 15px），无横向滚动、无报错；淘宝首页商品网格 5 列、Tab 栏全宽。
