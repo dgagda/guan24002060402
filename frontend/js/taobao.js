@@ -25,12 +25,19 @@
     guan_grid.innerHTML = guan_list.map(function (guan_p) {
       return (
         '<a class="guan-product-card" href="taobao-detail.html?id=' + guan_p.guan_id + '">' +
-          '<img class="guan-card-img" src="' + window.guan_common.guan_imageUrl(guan_p.guan_image) + '" alt="' + guan_p.guan_name + '" />' +
+          '<div class="guan-card-media">' +
+            '<img class="guan-card-img" src="' + window.guan_common.guan_imageUrl(guan_p.guan_image) + '" alt="' + guan_p.guan_name + '" />' +
+          '</div>' +
           '<div class="guan-card-info">' +
             '<p class="guan-card-name">' + guan_p.guan_name + '</p>' +
+            '<p class="guan-card-tags">' +
+              '<span class="guan-tag guan-tag-tmall">天猫</span>' +
+              '<span class="guan-tag guan-tag-cat">' + guan_p.guan_category + '</span>' +
+            '</p>' +
             '<p class="guan-card-price"><span class="guan-price-symbol">¥</span>' +
-              window.guan_common.guan_formatPrice(guan_p.guan_price) + '</p>' +
-            '<p class="guan-card-meta"><span>' + guan_p.guan_category + '</span><span>已售 ' + guan_p.guan_sales + '</span></p>' +
+              '<span class="guan-price-main">' + window.guan_common.guan_formatPrice(guan_p.guan_price) + '</span>' +
+              '<span class="guan-price-after">优惠后</span></p>' +
+            '<p class="guan-card-meta"><span>已售 ' + guan_p.guan_sales + '</span><span>包邮</span></p>' +
           '</div>' +
         '</a>'
       );
@@ -84,6 +91,15 @@
     guan_category = guan_btn.getAttribute('data-guan-category');
     guan_loadProducts();
   });
+
+  // 关闭悬浮消费券条
+  const guan_couponBar = document.getElementById('guan_coupon-bar');
+  const guan_couponClose = document.getElementById('guan_coupon-close');
+  if (guan_couponBar && guan_couponClose) {
+    guan_couponClose.addEventListener('click', function () {
+      guan_couponBar.style.display = 'none';
+    });
+  }
 
   guan_loadProducts();
 })();

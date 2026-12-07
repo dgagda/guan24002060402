@@ -221,3 +221,197 @@ body {
   font-size: 13px;
   padding: 20px 0 26px;
 }
+
+/* ===== 仿淘宝 App 界面（2026-12-07 优化） ===== */
+.guan-page-app { background: #f5f5f5; }
+
+/* 辅助条：项目入口与登录态 */
+.guan-slimbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff;
+  padding: 6px 16px;
+  font-size: 12px;
+  color: #999;
+  border-bottom: 1px solid #f2f2f2;
+}
+.guan-slimbar-link { color: #888; text-decoration: none; }
+.guan-auth-area-slim { gap: 10px; font-size: 12px; }
+.guan-auth-area-slim .guan-auth-hello { color: #666; }
+.guan-auth-area-slim .guan-auth-link { color: #666; font-size: 12px; }
+
+/* 顶部频道 Tab */
+.guan-app-tabs {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  background: #fff;
+  padding: 8px 14px 6px;
+  scrollbar-width: none;
+}
+.guan-app-tabs::-webkit-scrollbar { display: none; }
+.guan-app-tab { flex: 0 0 auto; color: #333; font-size: 16px; text-decoration: none; padding-bottom: 6px; position: relative; }
+.guan-app-tab-active { color: #ff5000; font-weight: bold; }
+.guan-app-tab-active::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 0;
+  width: 22px;
+  height: 3px;
+  border-radius: 2px;
+  background: #ff5000;
+}
+
+/* 搜索行 */
+.guan-search-row { display: flex; align-items: center; gap: 10px; background: #fff; padding: 4px 14px 10px; }
+.guan-app-logo { color: #ff5000; font-size: 22px; font-weight: bold; letter-spacing: 1px; }
+.guan-search-box-app { border: 2px solid #ff5000; border-radius: 999px; padding: 0 6px 0 10px; align-items: center; background: #fff; }
+.guan-search-box-app input { border: none; outline: none; flex: 1; font-size: 14px; padding: 8px 4px; }
+.guan-search-leading { color: #ff5000; font-size: 16px; }
+.guan-search-camera { color: #999; font-size: 18px; padding: 0 4px; }
+.guan-search-btn-app {
+  border: none;
+  background: linear-gradient(90deg, #ff5000, #ff7a00);
+  color: #fff;
+  font-size: 14px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+/* 双12 促销条 */
+.guan-promo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 14px 6px;
+  padding: 10px;
+  border-radius: 14px;
+  background: linear-gradient(120deg, #ff2e00, #ff6a00);
+  color: #fff;
+}
+.guan-promo-left { flex: 0 0 auto; text-align: center; }
+.guan-promo-title { font-size: 13px; font-weight: bold; margin-bottom: 6px; }
+.guan-promo-coupon { background: #fff; color: #ff3c00; border-radius: 10px; padding: 4px 10px; }
+.guan-promo-coupon strong { font-size: 22px; }
+.guan-promo-coupon small { font-size: 11px; margin-left: 1px; }
+.guan-promo-coupon span { display: block; font-size: 11px; color: #ff7a45; }
+.guan-promo-list { flex: 1; display: flex; gap: 8px; overflow: hidden; }
+.guan-promo-item { flex: 1; background: #fff; border-radius: 10px; padding: 5px; text-decoration: none; color: #ff3c00; min-width: 0; }
+.guan-promo-item img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 8px; display: block; }
+.guan-promo-item span { display: block; text-align: center; font-size: 11px; margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.guan-promo-more { color: #fff; font-size: 22px; text-decoration: none; padding: 0 2px; }
+
+/* 商品卡片（仿淘宝） */
+.guan-product-card { border-radius: 12px; }
+.guan-card-media { position: relative; }
+.guan-card-tags { display: flex; gap: 6px; margin-top: 6px; }
+.guan-tag { font-size: 11px; line-height: 16px; padding: 0 4px; border-radius: 3px; }
+.guan-tag-tmall { color: #ff0036; border: 1px solid #ff0036; }
+.guan-tag-cat { color: #ff7a45; background: #fff1ea; }
+.guan-card-price { display: flex; align-items: baseline; gap: 4px; margin-top: 8px; }
+.guan-price-symbol { font-size: 13px; color: #ff5000; font-weight: bold; }
+.guan-price-main { font-size: 22px; color: #ff5000; font-weight: bold; }
+.guan-price-after { font-size: 11px; color: #ff5000; background: #fff1ea; border-radius: 3px; padding: 1px 4px; }
+
+/* 悬浮消费券条 */
+.guan-coupon-bar {
+  position: fixed;
+  left: 14px;
+  right: 14px;
+  bottom: 64px;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff;
+  border: 1px solid #ffd9c7;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+  padding: 9px 12px;
+  font-size: 13px;
+  color: #333;
+}
+.guan-coupon-icon {
+  flex: 0 0 auto;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #ff3c00;
+  color: #fff;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.guan-coupon-text { flex: 1; }
+.guan-coupon-btn {
+  border: none;
+  background: linear-gradient(90deg, #ff2e00, #ff6a00);
+  color: #fff;
+  font-size: 13px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.guan-coupon-close { border: none; background: transparent; color: #bbb; font-size: 16px; cursor: pointer; }
+
+/* 底部 5 项 Tab（仿淘宝） */
+.guan-tabbar-app .guan-tab-item { font-size: 11px; position: relative; gap: 3px; }
+.guan-tab-logo {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #ff5000;
+  color: #fff;
+  font-size: 15px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.guan-tabbar-app .iconfont { font-size: 23px; }
+.guan-tab-badge {
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  margin-left: 2px;
+  background: #ff3c00;
+  color: #fff;
+  font-size: 9px;
+  line-height: 13px;
+  min-width: 13px;
+  height: 13px;
+  border-radius: 999px;
+  text-align: center;
+  padding: 0 2px;
+}
+
+/* 促销条缩略图固定尺寸，避免宽屏下被拉大 */
+.guan-promo-list { flex: 0 1 auto; }
+.guan-promo-item { flex: 0 0 96px; }
+.guan-promo-item img { height: 72px; }
+.guan-promo-more { margin-left: auto; }
+
+/* 消费券条宽度限制，宽屏下居中 */
+.guan-coupon-bar {
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+  width: min(760px, calc(100% - 28px));
+}
+
+/* 关注 Tab 的小红点（仿原版） */
+.guan-app-tab:first-child::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  right: -6px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ff3c00;
+}
