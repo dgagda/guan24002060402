@@ -8,6 +8,23 @@
   padding: 0 16px;
 }
 
+/* 全宽模式：本页在浏览器中铺满窗口，去掉两侧空白 */
+body {
+  max-width: none;
+  margin: 0;
+  box-shadow: none;
+}
+
+.guan-topbar-inner {
+  max-width: none;
+  padding: 10px 24px;
+}
+
+.guan-my-wrap {
+  max-width: none;
+  padding: 16px 24px 80px;
+}
+
 /* 用户卡片 */
 .guan-my-profile {
   background: linear-gradient(135deg, #ff5000, #ff8a00);
