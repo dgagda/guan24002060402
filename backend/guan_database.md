@@ -104,3 +104,12 @@ INSERT INTO `guan_cart_items` (`guan_user_id`,`guan_product_id`,`guan_quantity`)
 ```
 
 执行结果：3 张表创建成功，guan_users/guan_products/guan_cart_items 各 20 条数据。
+
+## 2026-12-07（昵称修改）
+
+```sql
+-- 将测试账号 guan_user01 的昵称改为本人姓名
+UPDATE `guan_users` SET `guan_nickname` = '管忠煜' WHERE `guan_username` = 'guan_user01';
+```
+
+执行结果：affectedRows = 1；查询确认 guan_user01 昵称为「管忠煜」。

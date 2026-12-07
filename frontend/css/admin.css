@@ -182,12 +182,20 @@ body {
   padding: 6px 0 28px;
 }
 
-/* 纯移动端：手机宽度下的管理端布局 */
-.guan-admin-main { padding: 0 12px; margin: 14px auto; }
-.guan-admin-header-inner { padding: 12px 14px; }
-.guan-admin-logo { font-size: 16px; }
-.guan-admin-header-links { gap: 14px; }
-.guan-stats { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-.guan-stat-card { padding: 14px; gap: 10px; }
-.guan-stat-card .iconfont { font-size: 22px; padding: 8px; }
-.guan-stat-value { font-size: 19px; }
+/* PC 端：全宽布局，两侧不留白 */
+.guan-admin-main { padding: 0 28px; margin: 18px auto; max-width: none; }
+.guan-admin-header-inner { padding: 14px 28px; }
+.guan-admin-logo { font-size: 19px; }
+.guan-admin-header-links { gap: 18px; }
+.guan-stats { grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.guan-stat-card { padding: 18px; gap: 14px; }
+.guan-stat-card .iconfont { font-size: 30px; padding: 10px; }
+.guan-stat-value { font-size: 24px; }
+
+/* 窄窗口时自动换行，避免挤压 */
+@media (max-width: 900px) {
+  .guan-stats { grid-template-columns: repeat(2, 1fr); }
+  .guan-admin-main { padding: 0 14px; }
+  .guan-admin-header-inner { padding: 12px 16px; }
+  .guan-admin-logo { font-size: 16px; }
+}
