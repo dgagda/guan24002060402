@@ -1,0 +1,214 @@
+/*
+ * 姓名：管忠煜 | 学号：24002060402 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+ * 消息中心与视频频道样式（仿淘宝 App，类名 guan_ 开头）
+ */
+
+/* ===== 消息中心 ===== */
+.guan-msg-wrap {
+  background: #fff;
+  min-height: calc(100vh - 56px);
+  padding-bottom: 80px;
+}
+
+.guan-msg-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px 10px;
+  position: sticky;
+  top: 0;
+  background: #fff;
+  z-index: 5;
+  border-bottom: 1px solid #f5f5f5;
+}
+
+.guan-msg-title {
+  font-size: 19px;
+  color: #222;
+  font-weight: bold;
+}
+
+.guan-msg-count { font-size: 13px; color: #999; font-weight: normal; margin-left: 4px; }
+
+.guan-msg-tools { display: flex; align-items: center; gap: 16px; color: #666; }
+
+.guan-msg-clear {
+  border: 1px solid #eee;
+  background: #fafafa;
+  color: #666;
+  font-size: 11px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.guan-msg-tools .iconfont { font-size: 18px; cursor: pointer; }
+
+.guan-msg-list { list-style: none; }
+
+.guan-msg-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 20px;
+  border-bottom: 1px solid #f6f6f6;
+}
+
+.guan-msg-icon {
+  flex: 0 0 auto;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+}
+
+.guan-msg-icon-orange { background: linear-gradient(135deg, #ff8a3d, #ff5000); }
+.guan-msg-icon-blue { background: linear-gradient(135deg, #66b6ff, #2f8cff); }
+.guan-msg-icon-fire { background: linear-gradient(135deg, #ff7a45, #ff2e00); }
+.guan-msg-icon-ai { background: linear-gradient(135deg, #ff5bd0, #8a5bff); }
+.guan-msg-icon-coupon { background: linear-gradient(135deg, #ff6a6a, #ff2e00); }
+.guan-msg-icon-bell { background: linear-gradient(135deg, #ffcf6a, #ff9d00); }
+.guan-msg-icon-coin { background: linear-gradient(135deg, #ffd66a, #ff9900); }
+.guan-msg-icon-shop { background: linear-gradient(135deg, #ff8f6a, #ff3c00); }
+.guan-msg-icon-brand { background: #1f1f1f; }
+
+.guan-msg-body { flex: 1; min-width: 0; }
+
+.guan-msg-item-title {
+  font-size: 15px;
+  color: #222;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.guan-msg-tag {
+  font-size: 10px;
+  color: #ff5000;
+  border: 1px solid #ffd0b8;
+  border-radius: 3px;
+  padding: 0 3px;
+  font-weight: normal;
+}
+
+.guan-msg-desc {
+  font-size: 13px;
+  color: #999;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.guan-msg-side {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.guan-msg-time { font-size: 11px; color: #bbb; white-space: nowrap; }
+
+.guan-msg-badge {
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #ff3c00;
+  color: #fff;
+  font-size: 11px;
+  line-height: 18px;
+  text-align: center;
+}
+
+.guan-msg-dismiss {
+  border: none;
+  background: #f2f2f2;
+  color: #999;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.guan-msg-section {
+  font-size: 15px;
+  font-weight: bold;
+  color: #222;
+  padding: 16px 20px 6px;
+  background: #fafafa;
+}
+.guan-msg-section + .guan-msg-list { background: #fff; }
+
+/* ===== 视频频道 ===== */
+.guan-video-wrap { padding: 12px 14px 80px; }
+
+.guan-video-feed {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+.guan-video-card {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+}
+
+.guan-video-cover {
+  position: relative;
+  display: block;
+}
+
+.guan-video-cover img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+.guan-video-play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.45);
+  color: #fff;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.guan-video-info { padding: 10px 12px 14px; }
+
+.guan-video-title {
+  font-size: 14px;
+  color: #222;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.guan-video-meta {
+  margin-top: 8px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #999;
+}
