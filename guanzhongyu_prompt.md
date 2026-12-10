@@ -195,3 +195,11 @@
 > 在里面也要有东西（附 2 张截图：底部「视频 / 消息」Tab；原版淘宝消息列表页）
 
 执行结果：原来「视频 / 消息」Tab 为占位链接（javascript:;），现补齐两个页面——新建 taobao-video.html（仿淘宝视频流：封面 + 播放按钮 + 标题 + 作者/点赞，6 条视频卡）与 taobao-message.html（仿淘宝消息中心：交易物流/售后保障/淘宝双12/AI 购物助手/活动优惠/服务提醒 + 两周前消息，未读角标、清除未读交互）；新建 taobao-community.css；5 个页面底部 Tab 均指向新页面；index.html 与项目规划同步补充入口。
+
+## 2026-12-10 | DeepSeek-V4.1-Flash
+
+提示词全文：
+
+> 好的，更新 README
+
+执行结果：README 同步到当前状态——项目名称改为 PC 端全宽布局、补充仓库地址；页面清单补齐 taobao-video.html（视频）与 taobao-message.html（消息），共 10 个页面；快速开始改为 guan_start.bat 一键启动；补充技术栈与记录文件说明。
